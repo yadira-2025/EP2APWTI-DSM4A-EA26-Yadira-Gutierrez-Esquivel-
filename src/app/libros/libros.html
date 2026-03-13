@@ -1,0 +1,113 @@
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">🌷 Biblioteca Cute</h2> <!--Titulo que aparece centra en la Interface -->
+
+<!-- Estructura del Formulario -->
+<div class="card p-4 mb-4 shadow">
+
+<h4>{{ editando ? 'Editar Libro' : 'Agregar Libro' }}</h4>
+
+<div class="row g-3">
+
+<div class="col-md-2">
+<input class="form-control" [(ngModel)]="nuevo.id" placeholder="ID"> <!-- Campo para ingresar el código o número del libro según el inventario -->
+</div>
+
+<div class="col-md-3">
+<input class="form-control" [(ngModel)]="nuevo.titulo" placeholder="Título"> <!--  Campo para agregar el nombre del libro -->
+</div>
+
+<div class="col-md-3">
+<input class="form-control" [(ngModel)]="nuevo.autor" placeholder="Autor"> <!--  Campo para agregar el nombre del autor del libro -->
+</div>
+
+<div class="col-md-2">
+<input class="form-control" [(ngModel)]="nuevo.editorial" placeholder="Editorial"> <!--  Campo para agregar el nombre de la editorial que publico el libro -->
+</div>
+
+<div class="col-md-2">
+<input class="form-control" [(ngModel)]="nuevo.anio" placeholder="Año"> <!--  Campo para agregar el año ene el que fue publicado el libro -->
+</div>
+
+</div>
+
+<div class="mt-4">
+
+<!--Agrega nuevos libros -->
+<button class="btn btn-pink me-2"
+(click)="agregarLibro()"
+*ngIf="!editando">
+Agregar
+</button>
+
+<!--Guarda los cambios hechos en los libros -->
+<button class="btn btn-lavender me-2"
+(click)="actualizarLibro()"  
+*ngIf="editando">
+Actualizar
+</button>
+
+<!--Limpia el formulario -->
+<button class="btn btn-secondary"
+(click)="limpiarFormulario()">
+Cancelar
+</button>
+
+</div>
+
+</div>
+
+<!-- Estructura de la Tabla -->
+<div class="card p-4 shadow">
+
+<h4 class="mb-3">Lista de Libros</h4>
+
+<table class="table table-striped table-hover">
+
+<thead style="background-color:#cdb4db; color:#3d2a4a;">
+
+<tr>
+<th>ID</th>
+<th>Título</th>
+<th>Autor</th>
+<th>Editorial</th>
+<th>Año</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let libro of libros">
+
+<td>{{libro.id}}</td>
+<td>{{libro.titulo}}</td>
+<td>{{libro.autor}}</td>
+<td>{{libro.editorial}}</td>
+<td>{{libro.anio}}</td>
+
+<td>
+<!--Carga los datos para editar los libros -->
+<button class="btn btn-lavender btn-sm me-2"
+(click)="editarLibro(libro)">
+Editar
+</button>
+
+<!--Elimina un libro -->
+<button class="btn btn-rose btn-sm"
+(click)="eliminarLibro(libro.id)">
+Eliminar
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
